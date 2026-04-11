@@ -27,7 +27,8 @@ Install these first. The bundles call skills from each:
 | Package | Install | Provides |
 |---------|---------|----------|
 | [impeccable](https://impeccable.style/) | `/plugin marketplace add pbakaus/impeccable` | `audit`, `harden`, `polish`, `bolder`, `quieter`, `distill`, `normalize` |
-| [designer-skills](https://github.com/Owl-Listener/designer-skills) | `/plugin marketplace add Owl-Listener/designer-skills` | `typeset`, `colorize`, `arrange`, `adapt`, `animate`, `delight`, `clarify`, `onboard`, `interfaces-that-feel`, `delight-first-design`, `business-design` |
+| [mariespreitzer/skill](https://github.com/mariespreitzer/skill) | `npx skills add mariespreitzer/skill` | `interfaces-that-feel` |
+| [designer-skills](https://github.com/Owl-Listener/designer-skills) | `/plugin marketplace add Owl-Listener/designer-skills` | `typeset`, `colorize`, `arrange`, `adapt`, `animate`, `delight`, `clarify`, `onboard`, `delight-first-design` |
 | [agent-skills](https://github.com/vercel-labs/agent-skills) | `/plugin marketplace add vercel-labs/agent-skills` | `web-accessibility`, `web-design-guidelines`, `webapp-testing` |
 | [superpowers](https://github.com/obra/superpowers) | `/plugin marketplace add obra/superpowers` | `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch` |
 
