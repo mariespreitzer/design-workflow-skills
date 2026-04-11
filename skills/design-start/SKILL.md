@@ -77,7 +77,7 @@ Read `~/.claude/skills/interfaces-that-feel/SKILL.md` for the full framework. Th
 
 ## Step 4 — Delight Targets
 
-Read `~/.claude/skills/delight-first-design/SKILL.md` for the full framework. Then answer these 4 questions:
+Using the emotional lens from Step 3, answer these 4 questions for the specific work ahead:
 
 1. Where is the moment of surprise?
 2. Where is the earned satisfaction?
@@ -144,8 +144,7 @@ This skill orchestrates:
 | Skill | Author | Source |
 |-------|--------|--------|
 | `teach-impeccable` | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
-| `interfaces-that-feel` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
-| `delight-first-design` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
-| `business-design` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
+| `interfaces-that-feel` | Marie Spreitzer | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
+| `business-design` | Marie Spreitzer | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
 
 Bundle designed by [Marie Spreitzer](https://github.com/mariespreitzer).
