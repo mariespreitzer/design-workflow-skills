@@ -18,12 +18,48 @@ Check for `.impeccable.md` in the project root:
 
 ---
 
-## Step 2 — Visual Direction Brief
+## Step 2 — Visual Direction Interview
 
-Read `~/.claude/skills/pinterest-visual-direction/SKILL.md` and follow its full instructions:
-- Fetch pins from all 4 boards (ui-design, poster-design, mobile-ui, editorial-design)
-- Analyze for color palette, typography mood, layout style, textures, what to avoid
-- Output the Visual Direction Brief in the format specified by that skill
+Ask the user these questions to establish visual direction. Use `AskUserQuestion` with all questions in one prompt so they can answer in one pass:
+
+> "Before we set visual direction, a few quick questions:
+> 1. **What are we designing?** (type — app / website / poster / component — and one sentence on what it does)
+> 2. **Mood in 3–5 words** — what should it feel like?
+> 3. **Color direction** — warm / cool / neutral? Bold or muted? Any specific hues or hex values?
+> 4. **Typography feel** — serif or sans? Editorial/expressive or clean/functional? Heavy or light?
+> 5. **Layout** — airy and spacious, or dense and packed? Strict grid or organic?
+> 6. **References** — any brands, apps, sites, films, physical objects, or eras that feel right?
+> 7. **Hard avoids** — what style would completely miss the mark?"
+
+Once the user responds, synthesize their answers into a Visual Direction Brief:
+
+```
+## Visual Direction Brief — [date]
+
+### Mood
+[3–5 words from the user's response]
+
+### Color Palette
+- Primary: [hex + description]
+- Secondary: [hex + description]
+- Accent: [hex + description]
+- Neutral: [hex + description]
+- Background: [hex + description]
+
+### Typography
+- Heading feel: [from user's response]
+- Body feel: [inferred from heading direction]
+- Scale: [inferred from layout philosophy]
+
+### Layout
+[2–3 sentences derived from user's layout + mood answers]
+
+### References
+[List what user named; note the design qualities they imply]
+
+### What to avoid
+[Directly from user's hard avoids + anything implied by their references]
+```
 
 This brief governs every color, type, and layout decision in this session. Every subsequent design choice references it.
 
@@ -108,7 +144,6 @@ This skill orchestrates:
 | Skill | Author | Source |
 |-------|--------|--------|
 | `teach-impeccable` | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
-| `pinterest-visual-direction` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
 | `interfaces-that-feel` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
 | `delight-first-design` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
 | `business-design` | Marie Claire Dean | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |

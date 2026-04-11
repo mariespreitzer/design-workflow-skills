@@ -27,7 +27,7 @@ Install these first. The bundles call skills from each:
 | Package | Install | Provides |
 |---------|---------|----------|
 | [impeccable](https://impeccable.style/) | `/plugin marketplace add pbakaus/impeccable` | `audit`, `harden`, `polish`, `bolder`, `quieter`, `distill`, `normalize` |
-| [designer-skills](https://github.com/Owl-Listener/designer-skills) | `/plugin marketplace add Owl-Listener/designer-skills` | `typeset`, `colorize`, `arrange`, `adapt`, `animate`, `delight`, `clarify`, `onboard`, `interfaces-that-feel`, `delight-first-design`, `pinterest-visual-direction`, `business-design` |
+| [designer-skills](https://github.com/Owl-Listener/designer-skills) | `/plugin marketplace add Owl-Listener/designer-skills` | `typeset`, `colorize`, `arrange`, `adapt`, `animate`, `delight`, `clarify`, `onboard`, `interfaces-that-feel`, `delight-first-design`, `business-design` |
 | [agent-skills](https://github.com/vercel-labs/agent-skills) | `/plugin marketplace add vercel-labs/agent-skills` | `web-accessibility`, `web-design-guidelines`, `webapp-testing` |
 | [superpowers](https://github.com/obra/superpowers) | `/plugin marketplace add obra/superpowers` | `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch` |
 
@@ -61,7 +61,7 @@ Restart Claude Code or open `/skills` to confirm all four skills are loaded.
 ```
 
 ### `/design-start`
-Sets up visual direction and emotional framing before touching any code. Reads your `.impeccable.md` project DNA (or creates one), fetches your Pinterest visual direction, applies the interfaces-that-feel emotional lens, and sets delight targets. Outputs a Design Session Brief that governs every subsequent decision.
+Sets up visual direction and emotional framing before touching any code. Reads your `.impeccable.md` project DNA (or creates one), runs a quick visual direction interview (mood, color, type, layout, references, avoids), applies the interfaces-that-feel emotional lens, and sets delight targets. Outputs a Design Session Brief that governs every subsequent decision.
 
 ### `/design-improve`
 Smart routing — diagnoses first, fixes only what's failing. Runs `audit` and `critique` to score your UI, then activates only the improvement skills for dimensions that score below passing. Always ends with `polish`.
