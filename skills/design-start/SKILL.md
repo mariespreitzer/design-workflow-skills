@@ -145,6 +145,6 @@ This skill orchestrates:
 |-------|--------|--------|
 | `teach-impeccable` | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
 | `interfaces-that-feel` | Marie Spreitzer | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
-| `business-design` | Marie Spreitzer | [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) |
+| `business-design` | Marie Spreitzer | — |
 
 Bundle designed by [Marie Spreitzer](https://github.com/mariespreitzer).
