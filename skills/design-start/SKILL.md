@@ -1,11 +1,25 @@
 ---
 name: design-start
-description: Run at the beginning of any design session — before touching any UI, when asked to design X, start a new design project, set up visual direction, or begin any UX/product work. Establishes project design DNA, visual direction, emotional lens, and delight targets in one setup sequence. Always run this before delight-first-design, interfaces-that-feel, frontend-design, or any visual implementation.
+description: Run at the beginning of any design session — before touching any UI, when asked to design X, start a new design project, set up visual direction, or begin any UX/product work. Establishes research context, project design DNA, product framing, visual direction, platform constraints, emotional lens, and delight targets. Always run this before delight-first-design, interfaces-that-feel, frontend-design, or any visual implementation.
 ---
 
 # Design Start
 
 Sets up everything needed before any design work begins. Run once per session.
+
+---
+
+## Step 0 — Research Context
+
+Before establishing visual direction, ground the session in real-world context.
+
+Use web search or `~/.claude/skills/research-scout/SKILL.md` to gather:
+
+1. **Competitive landscape** — 3–5 comparable products or interfaces in this space. Note what they do well and where they fall flat.
+2. **Reference patterns** — Any design trends, interactions, or visual languages gaining traction in this category right now.
+3. **Audience signals** — Any available data on how target users behave, what tools they use daily, what frustrates them.
+
+Summarize findings in 5–8 bullet points. These inform every decision that follows. If this is a repeat session on a known project, look only for what's changed since last time.
 
 ---
 
@@ -18,7 +32,19 @@ Check for `.impeccable.md` in the project root:
 
 ---
 
-## Step 2 — Visual Direction Interview
+## Step 2 — Product & Business Context
+
+Run this step for any product, feature, or UX decision. Skip only for isolated component or visual explorations with no product dimension.
+
+Read `~/.claude/skills/business-design/SKILL.md` and apply:
+- **Three WHATs** — what's being sold, the unit of sale, and the implied incentive
+- **Profit Tree** — which lever does this design work move (more customers, more spend, lower costs)?
+- **User job-to-be-done** — what is the user trying to accomplish, and what is currently getting in the way?
+- **Success metric** — what does a 30-day win look like for this work?
+
+---
+
+## Step 3 — Visual Direction Interview
 
 Ask the user these questions to establish visual direction. Use `AskUserQuestion` with all questions in one prompt so they can answer in one pass:
 
@@ -61,11 +87,22 @@ Once the user responds, synthesize their answers into a Visual Direction Brief:
 [Directly from user's hard avoids + anything implied by their references]
 ```
 
-This brief governs every color, type, and layout decision in this session. Every subsequent design choice references it.
+This brief governs every color, type, and layout decision in this session.
 
 ---
 
-## Step 3 — Emotional Lens
+## Step 4 — Platform Context
+
+Apply platform-specific constraints before designing anything:
+
+- **Apple platforms (iOS / macOS / watchOS / visionOS):** Read `~/.claude/skills/apple-hig/SKILL.md` and note which HIG guidelines apply. Flag any patterns in the Visual Direction Brief that conflict with HIG.
+- **Web (Vercel / Next.js stack):** Note that `web-design-guidelines` and `web-interface-guidelines` will govern the ship gate.
+- **Enterprise / SaaS / agency-quality web:** Read `~/.claude/skills/high-end-visual-design/SKILL.md` for taste calibration — note the banned defaults and premium signals relevant to this category.
+- **Any platform with meaningful motion:** Note `~/.claude/skills/emil-design-eng/SKILL.md` as the animation craft reference for the session. Flag it here so it's available during implementation.
+
+---
+
+## Step 5 — Emotional Lens
 
 Read `~/.claude/skills/interfaces-that-feel/SKILL.md` for the full framework. Then answer these 3 questions for the specific work ahead:
 
@@ -75,24 +112,14 @@ Read `~/.claude/skills/interfaces-that-feel/SKILL.md` for the full framework. Th
 
 ---
 
-## Step 4 — Delight Targets
+## Step 6 — Delight Targets
 
-Using the emotional lens from Step 3, answer these 4 questions for the specific work ahead:
+Using the emotional lens from Step 5, answer these 4 questions for the specific work ahead:
 
 1. Where is the moment of surprise?
 2. Where is the earned satisfaction?
 3. Where is the personality?
 4. What's currently forgettable that we're going to fix?
-
----
-
-## Step 5 — Business Context (optional)
-
-Only run this step if the work involves a product or feature decision that will need stakeholder alignment or business justification.
-
-Read `~/.claude/skills/business-design/SKILL.md` and apply:
-- **Three WHATs** — what's being sold, the unit of sale, and the implied incentive
-- **Profit Tree** — which lever does this design work move (more customers, more spend, lower costs)?
 
 ---
 
@@ -103,8 +130,17 @@ Produce one **Design Session Brief** before starting any implementation:
 ```
 ## Design Session Brief — [date]
 
+### Research Context
+[5–8 bullets: competitors, patterns, audience signals]
+
 ### Project Design DNA
 [Key constraints from .impeccable.md]
+
+### Product Context
+Implied incentive: [the metric that drives revenue]
+Profit lever: [which branch of the tree this touches]
+User job: [what user is trying to do and what blocks them]
+Success in 30 days: [concrete outcome]
 
 ### Visual Direction
 Mood: [3–5 words]
@@ -117,6 +153,9 @@ Typography: [heading feel] / [body feel]
 Layout: [1–2 sentences on grid, density, whitespace]
 Avoid: [3–5 explicit things not present in the inspiration]
 
+### Platform Notes
+[HIG constraints / taste calibration flags / motion reference]
+
 ### Emotional Lens
 Voice: [who sounds like this]
 Earned moments: [what gets acknowledged vs. what just works]
@@ -127,10 +166,6 @@ Surprise: [the unexpected moment we're designing for]
 Satisfaction: [the feedback loop that makes completion feel good]
 Personality: [the layer that makes it feel human]
 Eliminating: [what's currently generic that we're replacing]
-
-### Business Context (if applicable)
-Implied incentive: [the metric that drives revenue]
-Profit lever: [which branch of the tree this touches]
 ```
 
 This brief is the north star for the session. Do not start implementing until it is complete.
@@ -143,8 +178,12 @@ This skill orchestrates:
 
 | Skill | Author | Source |
 |-------|--------|--------|
+| `research-scout` | Marie Spreitzer | — |
 | `teach-impeccable` | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
-| `interfaces-that-feel` | Marie Spreitzer | [mariespreitzer/skill](https://github.com/mariespreitzer/skill) |
 | `business-design` | Marie Spreitzer | — |
+| `apple-hig` | Marie Spreitzer | — |
+| `high-end-visual-design` | leonxlnx | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) |
+| `interfaces-that-feel` | Marie Spreitzer | — |
+| `emil-design-eng` | Unknown | — |
 
 Bundle designed by [Marie Spreitzer](https://github.com/mariespreitzer).

@@ -1,36 +1,162 @@
 # Design Workflow Skills for Claude Code
 
-Four orchestrator skills that chain together the best Claude Code design tools into complete, workflow-stage-aware bundles.
+Slash commands that run design, product, and code quality checks automatically — at the right stage of your workflow. Type `/workflow` in Claude Code and it routes you through the whole process.
 
 Designed by [Marie Spreitzer](https://github.com/mariespreitzer).
-Built on skills from Paul Bakaus, Marie Claire Dean, Vercel Labs, Jesse Vincent, and Anthropic.
+Built on skills from Paul Bakaus, Marie Claire Dean, Vercel Labs, Jesse Vincent, leonxlnx, and Anthropic.
 
 ---
 
-## What these do
+## Quick Start
+
+**Step 1 — Install Claude Code** if you haven't already: [claude.ai/code](https://claude.ai/code)
+
+**Step 2 — Install the skills:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mariespreitzer/design-workflow-skills/main/install.sh | bash
+```
+
+**Step 3 — Type this in any Claude Code session:**
+
+```
+/workflow
+```
+
+It asks two questions, figures out where you are, and runs the right chain. That's it.
+
+> **Before running, install prerequisites** — see the [Prerequisites](#prerequisites) section below.
+> Without them, some skills will fail silently at runtime.
+
+---
+
+## What it does
+
+Six slash commands. One orchestrator that runs them in the right order.
+
+```
+/product-start → /design-start → [you build] → /design-improve → /design-ship
+                                       ↑
+                            /design-existing  (existing sites — starts here)
+```
 
 | Skill | When to run | What it chains |
 |-------|-------------|----------------|
-| `/design-start` | Beginning of any design session | Design DNA → visual direction → emotional lens → delight targets |
-| `/design-improve` | After coding any UI — before pushing | Audit → smart routing → targeted fixes → polish |
-| `/design-ship` | Before any PR or production push | Harden → a11y → guidelines → Playwright → verify → PR |
-| `/design-existing` | Reviewing or upgrading an existing site | Baseline audit → redesign plan → full improvement pipeline → delta |
+| `/workflow` | **Always — start here** | Orchestrates the full chain. Diagnoses where you are, runs each step, pauses for approval, resumes across sessions. |
+| `/product-start` | Before any design — new initiative | Problem framing → business context → user research → competitive landscape → user definition → constraints |
+| `/design-start` | Beginning of any design session | Research context → design DNA → product context → visual direction → platform constraints → emotional lens → delight targets |
+| `/design-improve` | After coding any UI — before pushing | Figma QA → audit → smart routing → targeted fixes → polish → code review → user validation |
+| `/design-ship` | Before any PR or production push | Security → harden → performance → a11y → web guidelines → Figma QA → Playwright → code review → verify → PR |
+| `/design-existing` | Reviewing or upgrading an existing site | User research → baseline audit → redesign plan → full improvement pipeline (with perf + security) → code review → delta |
 
-These are **orchestrator skills** — they don't replace individual skills, they call them in the right order at the right time. Each bundle knows which skills to activate and when.
+---
+
+## What the output looks like
+
+<details>
+<summary><strong>/workflow</strong> — step completion block</summary>
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ DESIGN-START COMPLETE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What just happened:
+Design Session Brief created. Visual direction: editorial sans, warm
+neutral palette, airy grid. Emotional lens: quiet confidence with one
+moment of personality in the success state. Delight target: the empty
+state — currently forgettable, will become the personality moment.
+
+Next step: BUILD
+What it will do: You build. The Design Session Brief is your north star.
+
+Ready to continue? Say "done building" or "/workflow continue".
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+</details>
+
+<details>
+<summary><strong>/design-improve</strong> — improvement report</summary>
+
+```
+## Design Improvement Report — Button component
+
+### Figma Reference
+2 token violations: incorrect --color-primary usage in hover + disabled states
+
+### Before Scores
+Audit health: 61/100
+Critique (heuristics): 24/40
+Failing dimensions: performance, motion, accessibility
+
+### Improvements Made
+optimize       → interaction latency reduced from 340ms to 80ms
+animate + emil-design-eng → spring easing on press state; correct transform-origin from trigger
+web-accessibility → focus ring restored; aria-label added to icon-only button
+
+### Code Review
+1 HIGH resolved: missing key prop in mapped list. Clean.
+
+### After
+Audit health: 88/100  (+27)
+Remaining P0 issues: none
+```
+
+</details>
+
+<details>
+<summary><strong>/design-ship</strong> — ship readiness checklist</summary>
+
+```
+## Ship Readiness — dashboard-filter-panel
+
+### Gate Results
+- Security:         pass
+- Harden:           pass
+- Performance:      pass | LCP: 1.2s · INP: 84ms · CLS: 0.02
+- Accessibility:    pass
+- Web guidelines:   pass
+- Figma QA:         1 violation: spacing token mismatch on mobile breakpoint (fixed)
+- Webapp testing:   pass
+- Code review:      pass | 1 MEDIUM noted in PR
+- Verification:     pass
+
+### P0 Issues Remaining
+None — clear to ship
+
+### Decision
+SHIP — proceeding to PR
+```
+
+</details>
 
 ---
 
 ## Prerequisites
 
-Install these first. The bundles call skills from each:
+Install these before running the curl command. The bundles call skills from each — missing packages cause silent runtime failures.
 
-| Package | Install | Provides |
-|---------|---------|----------|
-| [impeccable](https://impeccable.style/) | `/plugin marketplace add pbakaus/impeccable` | `audit`, `harden`, `polish`, `bolder`, `quieter`, `distill`, `normalize` |
-| [mariespreitzer/skill](https://github.com/mariespreitzer/skill) | `npx skills add mariespreitzer/skill` | `interfaces-that-feel` |
-| [designer-skills](https://github.com/Owl-Listener/designer-skills) | `/plugin marketplace add Owl-Listener/designer-skills` | `typeset`, `colorize`, `arrange`, `adapt`, `animate`, `delight`, `clarify`, `onboard`, `delight-first-design` |
-| [agent-skills](https://github.com/vercel-labs/agent-skills) | `/plugin marketplace add vercel-labs/agent-skills` | `web-accessibility`, `web-design-guidelines`, `webapp-testing` |
-| [superpowers](https://github.com/obra/superpowers) | `/plugin marketplace add obra/superpowers` | `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch` |
+```bash
+# In Claude Code — run each line separately
+/plugin marketplace add pbakaus/impeccable
+/plugin marketplace add Owl-Listener/designer-skills
+/plugin marketplace add vercel-labs/agent-skills
+/plugin marketplace add obra/superpowers
+/plugin marketplace add leonxlnx/taste-skill
+npx skills add mariespreitzer/skill
+```
+
+| Package | Provides |
+|---------|----------|
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `audit`, `harden`, `polish`, `bolder`, `quieter`, `distill`, `normalize`, `critique` |
+| [mariespreitzer/skill](https://github.com/mariespreitzer/skill) | `interfaces-that-feel`, `business-design`, `user-testing`, `figma-qa`, `optimize`, `security-bundle`, `overdrive` |
+| [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | `typeset`, `colorize`, `arrange`, `adapt`, `animate`, `delight`, `clarify`, `onboard` |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `web-accessibility`, `web-design-guidelines`, `webapp-testing` |
+| [obra/superpowers](https://github.com/obra/superpowers) | `superpowers:code-reviewer`, `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch` |
+| [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | `high-end-visual-design`, `redesign-existing-projects` |
+
+> **Three skills have no known install source yet:** `critique`, `redesign-existing-projects`, and `emil-design-eng` are called by these bundles but their original repos haven't been confirmed. They may already be included via the packages above. If a skill fails silently, this is the likely cause — [open an issue](https://github.com/mariespreitzer/design-workflow-skills/issues) if you know the source.
 
 ---
 
@@ -40,7 +166,7 @@ Install these first. The bundles call skills from each:
 curl -fsSL https://raw.githubusercontent.com/mariespreitzer/design-workflow-skills/main/install.sh | bash
 ```
 
-Or manually:
+Or clone and run manually:
 
 ```bash
 git clone https://github.com/mariespreitzer/design-workflow-skills
@@ -48,36 +174,33 @@ cd design-workflow-skills
 bash install.sh
 ```
 
-Restart Claude Code or open `/skills` to confirm all four skills are loaded.
+Restart Claude Code after installing. Type `/skills` to confirm all six skills appear.
 
 ---
 
 ## Usage
 
 ```
-/design-start     — run at the top of any design session
-/design-improve   — run after coding any UI component or page
-/design-ship      — run before creating any PR
-/design-existing  — run on any site that needs a design quality lift
+/workflow
 ```
 
-### `/design-start`
-Sets up visual direction and emotional framing before touching any code. Reads your `.impeccable.md` project DNA (or creates one), runs a quick visual direction interview (mood, color, type, layout, references, avoids), applies the interfaces-that-feel emotional lens, and sets delight targets. Outputs a Design Session Brief that governs every subsequent decision.
+Two questions. It routes you from there. State is saved to `.workflow-state.md` in your project — re-invoke in a new session to resume.
 
-### `/design-improve`
-Smart routing — diagnoses first, fixes only what's failing. Runs `audit` and `critique` to score your UI, then activates only the improvement skills for dimensions that score below passing. Always ends with `polish`.
+Or skip the orchestrator and run individual stages directly:
 
-### `/design-ship`
-Pre-ship gate. Runs all gates in sequence: hardening edge cases, WCAG 2.1 AA accessibility check, Vercel web guidelines compliance, Playwright smoke tests, verification of correct behavior, then creates the PR. Blocked if any P0 issue remains.
-
-### `/design-existing`
-Full upgrade pipeline for existing projects. Documents the before state with audit scores, runs a complete premium redesign plan, applies systematic improvements in the right order (typography → color → layout → motion → delight → copy), and re-runs the audit to show the improvement delta.
+```
+/product-start    — problem framing before any design
+/design-start     — visual direction + emotional setup
+/design-improve   — diagnose + fix after coding any UI
+/design-ship      — full pre-ship gate before any PR
+/design-existing  — full upgrade pipeline for existing sites
+```
 
 ---
 
 ## Credits
 
-These bundles orchestrate skills created by others. Full attribution in [CREDITS.md](CREDITS.md).
+Full attribution in [CREDITS.md](CREDITS.md).
 
 If you know the original source for `critique`, `redesign-existing-projects`, or `emil-design-eng`, please [open an issue](https://github.com/mariespreitzer/design-workflow-skills/issues).
 
