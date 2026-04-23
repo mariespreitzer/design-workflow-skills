@@ -35,14 +35,16 @@ It asks two questions, figures out where you are, and runs the right chain. That
 Six slash commands. One orchestrator that runs them in the right order.
 
 ```
-/product-start → /design-start → [you build] → /design-improve → /design-ship
-                                       ↑
-                            /design-existing  (existing sites — starts here)
+[research-brief] → /product-start → /design-start → [you build] → /design-improve → /design-ship
+                                           ↑
+                                /design-existing  (existing sites — starts here)
 ```
+
+`research-brief` is an automatic inline step — `/workflow` runs it before `product-start` for new initiatives. It surfaces peer-reviewed academic research grounding the project before any product framing begins.
 
 | Skill | When to run | What it chains |
 |-------|-------------|----------------|
-| `/workflow` | **Always — start here** | Orchestrates the full chain. Diagnoses where you are, runs each step, pauses for approval, resumes across sessions. |
+| `/workflow` | **Always — start here** | Orchestrates the full chain. Diagnoses where you are, runs each step, pauses for approval, resumes across sessions. For new initiatives: automatically runs a research-brief step before product-start. |
 | `/product-start` | Before any design — new initiative | Problem framing → business context → user research → competitive landscape → user definition → constraints |
 | `/design-start` | Beginning of any design session | Research context → design DNA → product context → visual direction → platform constraints → emotional lens → delight targets |
 | `/design-improve` | After coding any UI — before pushing | Figma QA → audit → smart routing → targeted fixes → polish → code review → user validation |

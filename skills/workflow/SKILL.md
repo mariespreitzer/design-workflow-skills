@@ -43,7 +43,7 @@ Once the user responds, determine the chain:
 
 | Situation | Chain |
 |-----------|-------|
-| A — New initiative | `product-start` → `design-start` → **[build]** → `design-improve` → `design-ship` |
+| A — New initiative | `research-brief` → `product-start` → `design-start` → **[build]** → `design-improve` → `design-ship` |
 | B — Existing site | `design-existing` → `design-ship` |
 | C — Mid-build | `design-improve` → `design-ship` |
 | D — About to ship | `design-ship` |
@@ -56,6 +56,82 @@ Starting with: [first step]
 ```
 
 Wait for confirmation or a redirect before running anything.
+
+---
+
+## Step 1.5 — Research Brief (New Initiatives Only)
+
+Run this step automatically when the chain starts with `research-brief`. Do not ask the user to trigger it.
+
+### Goal
+Find peer-reviewed, recent academic research that supports the core idea and the intended emotional or experiential direction of the project. Surface the evidence before any product framing happens — so the brief is grounded in human reality, not just assumptions.
+
+### How to run it
+
+**1. Extract search angles from the user's description.**
+
+From what the user shared in Step 1, identify 3–4 distinct angles to search:
+- The **core problem domain** (e.g. "habit formation", "social comparison in fitness apps")
+- The **emotional or experiential intent** (e.g. "sense of progress", "reducing decision fatigue", "play in productivity")
+- Any **relevant human behaviour** the product relies on (e.g. "intrinsic motivation", "digital wellbeing", "trust in AI recommendations")
+
+**2. Search each angle using WebSearch.**
+
+For every angle, run a targeted search against academic sources. Use queries like:
+
+```
+site:scholar.google.com "[topic]" peer-reviewed 2020..2026
+"[topic]" filetype:pdf research study 2021 OR 2022 OR 2023 OR 2024 OR 2025
+"[topic]" site:semanticscholar.org
+"[topic]" journal article findings UX OR design OR psychology
+```
+
+Prioritise:
+- **Peer-reviewed** (journal articles, conference papers — ACM, CHI, APA, Nature, etc.)
+- **Recent** — 2020 or later preferred; pre-2020 allowed only if foundational/canonical
+- **Directly applicable** — skip tangentially related papers
+
+Run all angle searches in parallel.
+
+**3. Compile the Research Brief.**
+
+Output a structured brief with this format:
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESEARCH BRIEF — [PROJECT NAME]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What we searched for and why:
+[2–3 sentences on the search angles and what they connect to in this project]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FINDING 1 — [Topic / Angle]
+Paper: [Title] ([Year])
+Authors: [Last names]
+Published in: [Journal or Conference]
+Summary: [2–3 sentence plain-English summary of what they found]
+Implication: [1 sentence — how this directly shapes the product or its feel]
+
+---
+
+FINDING 2 — [Topic / Angle]
+...
+
+---
+
+[Repeat for all findings. Aim for 4–7 findings total.]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SYNTHESIS
+[3–5 sentences drawing threads across the findings. What does the evidence say about how this product should work or feel? What tensions or trade-offs does it surface? What does it give us permission to do — or warn us not to do?]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+After the brief, output the **Step Completion Block** (as in Step 2) and wait for confirmation before running `product-start`.
 
 ---
 
@@ -167,6 +243,7 @@ This skill orchestrates:
 
 | Skill | When |
 |-------|------|
+| `research-brief` | New initiative — peer-reviewed academic grounding (inline, Step 1.5) |
 | `product-start` | New initiative — problem framing |
 | `design-start` | Session setup — visual direction + emotional lens |
 | `design-improve` | Post-build — diagnostic + targeted improvements |
