@@ -34,19 +34,24 @@ Ask the user — use `AskUserQuestion` with all questions in one prompt:
 >    - B) Existing site or product — needs a design quality lift
 >    - C) Mid-build — I just coded something and need to improve/verify it
 >    - D) About to ship — I just need the pre-ship gate
+>    - E) Content or marketing — focused on copy, SEO, or a marketing site
 >
-> 2. **Project name or codebase path** (one word or a path — used to track state)
+> 2. **Platform or stack** (optional — unlocks targeted enrichments):
+>    React/Next.js · Vue/Nuxt · iOS/SwiftUI · Video/Remotion · Component library · Other
 >
-> 3. **URL to test against**, if there's a live URL (optional)"
+> 3. **Project name or codebase path** (one word or a path — used to track state)
+>
+> 4. **URL to test against**, if there's a live URL (optional)"
 
 Once the user responds, determine the chain:
 
 | Situation | Chain |
 |-----------|-------|
-| A — New initiative | `research-brief` → `product-start` → `design-start` → **[build]** → `design-improve` → `design-ship` |
-| B — Existing site | `design-existing` → `design-ship` |
-| C — Mid-build | `design-improve` → `design-ship` |
+| A — New initiative | `research-brief` → `product-start` → `design-start` → **[build]** → `design-improve` → `make-interfaces-feel-better` → `design-ship` |
+| B — Existing site | `design-existing` → `make-interfaces-feel-better` → `design-ship` |
+| C — Mid-build | `design-improve` → `make-interfaces-feel-better` → `design-ship` |
 | D — About to ship | `design-ship` |
+| E — Content/Marketing | `research-brief` → `content-strategy` → `copywriting` → `design-start` → **[build]** → `copy-editing` → `design-ship` |
 
 Show the chain to the user before proceeding:
 
@@ -56,6 +61,23 @@ Starting with: [first step]
 ```
 
 Wait for confirmation or a redirect before running anything.
+
+### Platform Enrichments (optional)
+
+If the user specified a platform or stack in question 2, inject the enrichment at the point shown and include it in the chain display.
+
+| Platform / Stack | Skill | Inject at |
+|---|---|---|
+| React / Next.js | `vercel-react-best-practices` | during **[build]** — apply rules before writing components |
+| Vue / Nuxt | `nuxt-ui` | during **[build]** — component selection and API reference |
+| iOS / SwiftUI | `ios-hig-design` | after `design-start` |
+| Video / Remotion | `remotion-best-practices` | during **[build]** — domain rules before writing Remotion code |
+| Component library | `building-components` | during **[build]** — composability, accessibility, and API guide |
+
+If the chain is E (Content/Marketing), also offer these optional enrichments:
+- `marketing-psychology` — inject after `content-strategy` to frame copy with behavioral science
+- `programmatic-seo` — inject after `content-strategy` if building pages at scale from data
+- `marketing-ideas` — invoke at any point for SaaS growth ideation (139 tactics)
 
 ---
 
@@ -175,7 +197,7 @@ Output:
 This is where you build. Design Session Brief is your north star.
 
 When you're done coding, say "done building" or "/workflow continue"
-and I'll run /design-improve automatically.
+and I'll run /design-improve → /make-interfaces-feel-better automatically.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -241,13 +263,43 @@ If the user says "back to [step name]" or "redo [step]": re-run that skill, then
 
 This skill orchestrates:
 
+**Core chain steps**
+
 | Skill | When |
 |-------|------|
 | `research-brief` | New initiative — peer-reviewed academic grounding (inline, Step 1.5) |
 | `product-start` | New initiative — problem framing |
 | `design-start` | Session setup — visual direction + emotional lens |
 | `design-improve` | Post-build — diagnostic + targeted improvements |
+| `make-interfaces-feel-better` | Post-improve — micro-polish: typography, animations, surfaces, concentric radii |
 | `design-existing` | Existing site — full upgrade pipeline |
 | `design-ship` | Pre-ship gate — security, perf, a11y, review, PR |
+
+**Content/Marketing track (chain E)**
+
+| Skill | When |
+|-------|------|
+| `content-strategy` | Topic clusters, editorial calendar, content pillars |
+| `copywriting` | Conversion-focused copy for landing, pricing, and feature pages |
+| `copy-editing` | Polish and tighten existing copy before shipping |
+| `marketing-psychology` | Optional — behavioral science framing before writing copy |
+| `programmatic-seo` | Optional — SEO pages at scale from templates and data |
+| `marketing-ideas` | Optional — 139 proven SaaS growth tactics for ideation |
+
+**Platform enrichments (stack-triggered)**
+
+| Skill | When |
+|-------|------|
+| `vercel-react-best-practices` | React / Next.js — 70 performance rules before writing components |
+| `nuxt-ui` | Vue / Nuxt — 125+ component library reference during build |
+| `ios-hig-design` | iOS / SwiftUI — Apple HIG compliance after design-start |
+| `remotion-best-practices` | Video / Remotion — domain rules before writing Remotion code |
+| `building-components` | Component library — composability, accessibility, API patterns |
+
+**Standalone (invoke anytime)**
+
+| Skill | When |
+|-------|------|
+| `soultrace` | Audience persona discovery via adaptive personality assessment |
 
 Bundle designed by [Marie Spreitzer](https://github.com/mariespreitzer).
