@@ -4,7 +4,7 @@ set -euo pipefail
 SKILLS_DIR="${HOME}/.claude/skills"
 REPO="mariespreitzer/design-workflow-skills"
 BASE_URL="https://raw.githubusercontent.com/${REPO}/main"
-SKILLS=(workflow product-start design-start design-improve design-ship design-existing)
+SKILLS=(workflow product-start design-start design-improve design-ship design-existing content build)
 
 # Check Claude Code is installed
 if [ ! -d "${HOME}/.claude" ]; then
