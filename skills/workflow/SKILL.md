@@ -47,11 +47,11 @@ Once the user responds, determine the chain:
 
 | Situation | Chain |
 |-----------|-------|
-| A — New initiative | `research-brief` → `product-start` → `design-start` → **[build]** → `design-improve` → `make-interfaces-feel-better` → `design-ship` |
-| B — Existing site | `design-existing` → `make-interfaces-feel-better` → `design-ship` |
-| C — Mid-build | `design-improve` → `make-interfaces-feel-better` → `design-ship` |
-| D — About to ship | `design-ship` |
-| E — Content/Marketing | `research-brief` → `content-strategy` → `copywriting` → `design-start` → **[build]** → `copy-editing` → `design-ship` |
+| A — New initiative | `research-brief` → `product-start` → `design-start` → **[build]** → `design-improve` → `make-interfaces-feel-better` → `interfaces-that-feel` → `design-ship` |
+| B — Existing site | `design-existing` → `make-interfaces-feel-better` → `interfaces-that-feel` → `design-ship` |
+| C — Mid-build | `design-improve` → `make-interfaces-feel-better` → `interfaces-that-feel` → `design-ship` |
+| D — About to ship | `interfaces-that-feel` → `design-ship` |
+| E — Content/Marketing | `research-brief` → `content-strategy` → `copywriting` → `design-start` → **[build]** → `copy-editing` → `interfaces-that-feel` → `design-ship` |
 
 Show the chain to the user before proceeding:
 
@@ -271,17 +271,18 @@ This skill orchestrates:
 | `product-start` | New initiative — problem framing |
 | `design-start` | Session setup — visual direction + emotional lens |
 | `design-improve` | Post-build — diagnostic + targeted improvements |
-| `make-interfaces-feel-better` | Post-improve — micro-polish: typography, animations, surfaces, concentric radii |
+| `make-interfaces-feel-better` *(part of `frontend-design` bundle)* | Post-improve — micro-polish: typography, animations, surfaces, concentric radii |
+| `interfaces-that-feel` | **Every chain, always** — emotional layer before ship |
 | `design-existing` | Existing site — full upgrade pipeline |
 | `design-ship` | Pre-ship gate — security, perf, a11y, review, PR |
 
-**Content/Marketing track (chain E)**
+**Content track (chain E) — orchestrated by `content` bundle**
 
 | Skill | When |
 |-------|------|
-| `content-strategy` | Topic clusters, editorial calendar, content pillars |
-| `copywriting` | Conversion-focused copy for landing, pricing, and feature pages |
-| `copy-editing` | Polish and tighten existing copy before shipping |
+| `content-strategy` *(part of `content` bundle)* | Topic clusters, editorial calendar, content pillars |
+| `copywriting` *(part of `content` bundle)* | Conversion-focused copy for landing, pricing, and feature pages |
+| `copy-editing` *(part of `content` bundle)* | Polish and tighten existing copy before shipping |
 | `marketing-psychology` | Optional — behavioral science framing before writing copy |
 | `programmatic-seo` | Optional — SEO pages at scale from templates and data |
 | `marketing-ideas` | Optional — 139 proven SaaS growth tactics for ideation |
